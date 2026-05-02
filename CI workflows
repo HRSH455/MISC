@@ -1,0 +1,15 @@
+**Root-Dependency directory**
+
+-- Powershell
+
+Get-ChildItem -Recurse -Depth 2 -Include "Dockerfile*","pom.xml","package.json" | 
+  Where-Object { $_.FullName -notmatch "node_modules|target" } | 
+  Select-Object -ExpandProperty FullName | 
+  Sort-Object
+
+-- Bash
+
+find . -maxdepth 2 -name "Dockerfile*" -o -name "pom.xml" -o -name "package.json" | grep -v "node_modules\|target" | sort
+
+
+paste the output --> Claude with skill workflow.md
